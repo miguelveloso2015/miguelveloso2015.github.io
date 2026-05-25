@@ -1,0 +1,2854 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚽ Copa do Mundo 2026 — Guia Completo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #FFD700;
+    --gold2: #FFA500;
+    --red: #C8102E;
+    --blue: #003087;
+    --dark: #0a0a12;
+    --dark2: #12121f;
+    --dark3: #1a1a2e;
+    --card: #16213e;
+    --card2: #0f3460;
+    --text: #e8e8f0;
+    --muted: #8888aa;
+    --green: #00c851;
+    --accent: #e63946;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 30%, #1a3066 0%, #0a0a12 70%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 20% 50%, rgba(200,16,46,0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(0,48,135,0.2) 0%, transparent 50%);
+  }
+
+  .grass {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 200px;
+    background: linear-gradient(to top, rgba(0,80,0,0.3) 0%, transparent 100%);
+    border-top: 2px solid rgba(0,200,81,0.2);
+  }
+
+  .stadium-lines {
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 150px;
+    border: 2px solid rgba(255,255,255,0.05);
+    border-bottom: none;
+    border-radius: 50% 50% 0 0;
+  }
+
+  .trophy {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px rgba(255,215,0,0.5));
+  }
+
+  @keyframes float {
+    0%,100%{ transform: translateY(0) rotate(-3deg); }
+    50%{ transform: translateY(-15px) rotate(3deg); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    background: linear-gradient(135deg, #fff 0%, var(--gold) 50%, var(--gold2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  .hero-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: 300;
+    color: var(--muted);
+    margin-top: 1rem;
+    letter-spacing: 0.1em;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  .hero-flags {
+    font-size: 2.5rem;
+    margin-top: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+    letter-spacing: 0.5rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.1s forwards;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hstat {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,215,0,0.2);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+  }
+
+  .hstat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .hstat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%,100%{transform:translateX(-50%) translateY(0)}
+    50%{transform:translateX(-50%) translateY(8px)}
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,18,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,215,0,0.15);
+    padding: 0 2rem;
+    overflow-x: auto;
+  }
+
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 0;
+    min-width: max-content;
+    margin: 0 auto;
+    max-width: 1200px;
+  }
+
+  nav a {
+    display: block;
+    padding: 1.1rem 1.2rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+  }
+
+  nav a:hover {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-full {
+    max-width: 100%;
+    padding: 5rem 2rem;
+  }
+
+  .section-full > .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    color: #fff;
+  }
+
+  .separator {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold2));
+    margin-bottom: 2.5rem;
+    border-radius: 2px;
+  }
+
+  /* ── INFO GRID ── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .info-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 1.8rem;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .info-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,215,0,0.3);
+  }
+
+  .info-card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .info-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+
+  .info-card p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .info-card p strong {
+    color: var(--text);
+  }
+
+  /* ── SEDES ── */
+  .sedes-bg {
+    background: var(--dark2);
+    border-top: 1px solid rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .country-block {
+    margin-bottom: 2rem;
+  }
+
+  .country-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .cities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.8rem;
+  }
+
+  .city-pill {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .city-pill strong {
+    display: block;
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  .city-pill small {
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+
+  /* ── ÁLBUM ── */
+  .album-bg {
+    background: linear-gradient(135deg, #0f0f1a 0%, #1a0a00 100%);
+    border-top: 1px solid rgba(255,165,0,0.15);
+    border-bottom: 1px solid rgba(255,165,0,0.15);
+  }
+
+  .album-products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .product-card {
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .product-card:hover { transform: translateY(-6px) scale(1.02); }
+
+  .product-card.bronze {
+    background: linear-gradient(145deg, #3d1c00, #7a3900);
+    border: 1px solid #cd7f32;
+  }
+  .product-card.silver {
+    background: linear-gradient(145deg, #1a1a2e, #2a2a4e);
+    border: 1px solid #aaa;
+  }
+  .product-card.gold {
+    background: linear-gradient(145deg, #2a1800, #5a3500);
+    border: 1px solid var(--gold);
+  }
+  .product-card.platinum {
+    background: linear-gradient(145deg, #0a0015, #1a0030);
+    border: 2px solid #bf00ff;
+    box-shadow: 0 0 30px rgba(191,0,255,0.2);
+  }
+  .product-card.pack {
+    background: linear-gradient(145deg, #001a10, #003020);
+    border: 1px solid var(--green);
+  }
+  .product-card.adrenalyn {
+    background: linear-gradient(145deg, #001020, #002040);
+    border: 1px solid #00aaff;
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: rgba(0,0,0,0.4);
+    border-radius: 20px;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.7rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .product-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+
+  .product-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .product-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    line-height: 1;
+    margin: 0.8rem 0;
+  }
+
+  .product-price.bronze-c { color: #cd7f32; }
+  .product-price.silver-c { color: #bbb; }
+  .product-price.gold-c { color: var(--gold); }
+  .product-price.plat-c { color: #bf00ff; }
+  .product-price.green-c { color: var(--green); }
+  .product-price.blue-c { color: #00aaff; }
+
+  .product-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 0.5rem;
+  }
+
+  .product-details {
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 0.8rem;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-strip {
+    background: linear-gradient(90deg, var(--red) 0%, var(--card2) 50%, #006400 100%);
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .stats-strip-inner {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+  }
+
+  .s-stat { text-align: center; }
+
+  .s-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .s-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.7);
+    text-transform: uppercase;
+  }
+
+  /* ── GRUPOS ── */
+  .grupos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.2rem;
+    margin-top: 2rem;
+  }
+
+  .grupo-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+
+  .grupo-card:hover { transform: translateY(-3px); }
+
+  .grupo-header {
+    background: linear-gradient(135deg, var(--card2), rgba(0,48,135,0.5));
+    padding: 0.8rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .grupo-letra {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .grupo-body {
+    padding: 0.8rem 1.2rem;
+  }
+
+  .grupo-team {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0;
+    font-size: 0.9rem;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .grupo-team:last-child { border: none; }
+
+  .grupo-team .flag { font-size: 1.2rem; }
+
+  /* ── FIGURINHAS ESPECIAIS ── */
+  .special-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .special-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 1.2rem;
+    border-left: 3px solid var(--gold);
+  }
+
+  .special-card h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .special-card p {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── CUSTO COMPLETAR ── */
+  .cost-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+    background: var(--card);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .cost-table th {
+    background: var(--card2);
+    padding: 1rem 1.5rem;
+    text-align: left;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .cost-table td {
+    padding: 0.9rem 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .cost-table td:first-child { color: var(--text); font-weight: 500; }
+
+  .cost-table td strong { color: var(--gold); }
+
+  /* ── JOGADORES ── */
+  .players-bg {
+    background: var(--dark3);
+  }
+
+  .search-bar {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+  }
+
+  .search-input {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 0.8rem 1.2rem;
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-input:focus {
+    border-color: var(--gold);
+  }
+
+  .search-input::placeholder { color: var(--muted); }
+
+  .players-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .country-accordion {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .country-acc-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    cursor: pointer;
+    user-select: none;
+    background: rgba(255,255,255,0.02);
+    transition: background 0.2s;
+  }
+
+  .country-acc-header:hover { background: rgba(255,215,0,0.05); }
+
+  .country-acc-flag { font-size: 1.8rem; }
+
+  .country-acc-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    flex: 1;
+  }
+
+  .country-acc-group {
+    font-size: 0.75rem;
+    color: var(--muted);
+    background: rgba(255,255,255,0.06);
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 0.05em;
+  }
+
+  .country-acc-arrow {
+    color: var(--gold);
+    font-size: 1.2rem;
+    transition: transform 0.3s;
+  }
+
+  .country-acc-body {
+    display: none;
+    padding: 1rem 1.5rem 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .country-acc-body.open { display: block; }
+
+  .players-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.6rem;
+  }
+
+  .player-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.8rem;
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.04);
+    font-size: 0.88rem;
+  }
+
+  .player-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    min-width: 1.8rem;
+    text-align: center;
+  }
+
+  .player-name { color: var(--text); }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+    margin-top: 1.5rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--gold2), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 0 0 1.5rem 1.5rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -1.3rem;
+    top: 0.4rem;
+    width: 10px;
+    height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255,215,0,0.5);
+  }
+
+  .tl-date {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+
+  .tl-text { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+  .tl-text strong { color: var(--text); }
+
+  /* ── TIPS ── */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .tip-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 1.4rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .tip-icon { font-size: 1.8rem; flex-shrink: 0; }
+
+  .tip-text h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+
+  .tip-text p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050508;
+    border-top: 1px solid rgba(255,215,0,0.1);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  footer .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    background: linear-gradient(90deg, var(--gold), var(--gold2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+  }
+
+  footer p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:600px){
+    section { padding: 3rem 1.2rem; }
+    .stats-strip-inner { gap: 2rem; }
+    .players-list { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── ACCORDION JS ── */
+  .country-acc-header.active .country-acc-arrow { transform: rotate(180deg); }
+
+  /* ── SEARCH HIGHLIGHT ── */
+  .country-accordion.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="grass"></div>
+  <div class="stadium-lines"></div>
+  <div class="trophy">🏆</div>
+  <p class="hero-eyebrow">Guia Completo Oficial</p>
+  <h1>Copa do Mundo<br>FIFA 2026™</h1>
+  <p class="hero-sub">EUA · México · Canadá &nbsp;|&nbsp; 11 Jun – 19 Jul 2026</p>
+  <div class="hero-flags">🇺🇸 🇲🇽 🇨🇦</div>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-num">48</div><div class="hstat-label">Seleções</div></div>
+    <div class="hstat"><div class="hstat-num">104</div><div class="hstat-label">Jogos</div></div>
+    <div class="hstat"><div class="hstat-num">16</div><div class="hstat-label">Cidades</div></div>
+    <div class="hstat"><div class="hstat-num">39</div><div class="hstat-label">Dias de torneio</div></div>
+    <div class="hstat"><div class="hstat-num">980</div><div class="hstat-label">Figurinhas</div></div>
+  </div>
+  <div class="scroll-hint">↓ Role para explorar ↓</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <ul>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#sedes">Sedes</a></li>
+    <li><a href="#formato">Formato</a></li>
+    <li><a href="#album">Álbum</a></li>
+    <li><a href="#precos">Preços</a></li>
+    <li><a href="#figurinhas">Figurinhas</a></li>
+    <li><a href="#grupos">Grupos</a></li>
+    <li><a href="#calendario">Calendário</a></li>
+    <li><a href="#dicas">Dicas</a></li>
+    <li><a href="#jogadores">Jogadores</a></li>
+  </ul>
+</nav>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="section-label">A Copa</div>
+  <h2>O que é a Copa 2026?</h2>
+  <div class="separator"></div>
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-card-icon">🌎</div>
+      <h3>Três Países Anfitriões</h3>
+      <p>Pela primeira vez na história, a Copa do Mundo é disputada em <strong>três países simultaneamente</strong>: Estados Unidos, México e Canadá — um evento inédito e histórico.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🔢</div>
+      <h3>48 Seleções</h3>
+      <p>A Copa cresce de <strong>32 para 48 seleções</strong>, distribuídas em 12 grupos de 4 times. Os dois primeiros de cada grupo, mais os 8 melhores terceiros, avançam.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">📅</div>
+      <h3>Datas</h3>
+      <p>O torneio vai de <strong>11 de junho a 19 de julho de 2026</strong>. O jogo de abertura será na Cidade do México (Estádio Azteca). A final acontece no MetLife Stadium (Nova York).</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🏟️</div>
+      <h3>104 Jogos</h3>
+      <p>São <strong>104 partidas</strong> ao longo de 39 dias, em 16 estádios espalhados pelos três países. É a edição com mais jogos da história das Copas do Mundo.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🥇</div>
+      <h3>Campeão Atual</h3>
+      <p><strong>Argentina</strong> é a atual campeã, após vencer a Copa do Qatar 2022 nos pênaltis contra a França. Busca o tetracampeonato em 2026.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">📣</div>
+      <h3>A Copa do Brasil</h3>
+      <p>O Brasil está no <strong>Grupo C</strong>, junto com Marrocos, Escócia e Haiti. Técnico: Carlo Ancelotti. Estreia: <strong>13 de junho vs. Marrocos</strong> (Nova York).</p>
+    </div>
+  </div>
+</section>
+
+<!-- SEDES -->
+<div class="sedes-bg section-full" id="sedes">
+  <section>
+    <div class="section-label">Estádios e Cidades</div>
+    <h2>16 Sedes da Copa</h2>
+    <div class="separator"></div>
+
+    <div class="country-block">
+      <div class="country-title">🇺🇸 Estados Unidos <small style="font-size:1rem;color:var(--muted);font-family:'Barlow Condensed'">(11 cidades)</small></div>
+      <div class="cities-grid">
+        <div class="city-pill"><strong>Nova York / New Jersey</strong><small>MetLife Stadium — Final 🏆</small></div>
+        <div class="city-pill"><strong>Los Angeles</strong><small>SoFi Stadium</small></div>
+        <div class="city-pill"><strong>Dallas</strong><small>AT&T Stadium</small></div>
+        <div class="city-pill"><strong>San Francisco</strong><small>Levi's Stadium</small></div>
+        <div class="city-pill"><strong>Miami</strong><small>Hard Rock Stadium</small></div>
+        <div class="city-pill"><strong>Atlanta</strong><small>Mercedes-Benz Stadium</small></div>
+        <div class="city-pill"><strong>Houston</strong><small>NRG Stadium</small></div>
+        <div class="city-pill"><strong>Boston</strong><small>Gillette Stadium</small></div>
+        <div class="city-pill"><strong>Kansas City</strong><small>Arrowhead Stadium</small></div>
+        <div class="city-pill"><strong>Filadélfia</strong><small>Lincoln Financial Field</small></div>
+        <div class="city-pill"><strong>Seattle</strong><small>Lumen Field</small></div>
+      </div>
+    </div>
+
+    <div class="country-block">
+      <div class="country-title">🇲🇽 México <small style="font-size:1rem;color:var(--muted);font-family:'Barlow Condensed'">(3 cidades)</small></div>
+      <div class="cities-grid">
+        <div class="city-pill"><strong>Cidade do México</strong><small>Estádio Azteca — Abertura 🎉</small></div>
+        <div class="city-pill"><strong>Guadalajara</strong><small>Estádio Akron</small></div>
+        <div class="city-pill"><strong>Monterrey</strong><small>Estádio BBVA</small></div>
+      </div>
+    </div>
+
+    <div class="country-block">
+      <div class="country-title">🇨🇦 Canadá <small style="font-size:1rem;color:var(--muted);font-family:'Barlow Condensed'">(2 cidades)</small></div>
+      <div class="cities-grid">
+        <div class="city-pill"><strong>Toronto</strong><small>BMO Field</small></div>
+        <div class="city-pill"><strong>Vancouver</strong><small>BC Place</small></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FORMATO -->
+<section id="formato">
+  <div class="section-label">Como Funciona</div>
+  <h2>Formato do Torneio</h2>
+  <div class="separator"></div>
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-card-icon">🔵</div>
+      <h3>Fase de Grupos</h3>
+      <p><strong>12 grupos</strong> com 4 seleções cada (A a L). As 2 primeiras de cada grupo avançam automaticamente. Os <strong>8 melhores terceiros colocados</strong> também se classificam.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">⚔️</div>
+      <h3>Mata-mata</h3>
+      <p>O mata-mata começa nas <strong>Oitavas de Final</strong> (32 times), seguido de Quartas (16), Semifinais (4) e a grande Final. São 5 fases eliminatórias no total.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🌍</div>
+      <h3>Vagas por Confederação</h3>
+      <p>UEFA: <strong>16 vagas</strong> | CONMEBOL: <strong>6</strong> | AFC: <strong>8</strong> | CAF: <strong>9</strong> | CONCACAF: <strong>6</strong> (3 anfitriões) | OFC: <strong>1</strong> | Repescagem: <strong>2</strong></p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">📋</div>
+      <h3>Novidade: Grupos Regionais</h3>
+      <p>A FIFA organizou grupos considerando a proximidade geográfica para <strong>facilitar o deslocamento</strong> das seleções entre os três países anfitriões.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stats-strip-inner">
+    <div class="s-stat"><div class="s-num">48</div><div class="s-label">Países</div></div>
+    <div class="s-stat"><div class="s-num">864</div><div class="s-label">Jogadores no Álbum</div></div>
+    <div class="s-stat"><div class="s-num">980</div><div class="s-label">Figurinhas</div></div>
+    <div class="s-stat"><div class="s-num">68</div><div class="s-label">Cromos Especiais</div></div>
+    <div class="s-stat"><div class="s-num">112</div><div class="s-label">Páginas do Álbum</div></div>
+  </div>
+</div>
+
+<!-- ÁLBUM -->
+<div class="album-bg section-full" id="album">
+  <section>
+    <div class="section-label">Panini — Coleção Oficial</div>
+    <h2>O Álbum da Copa 2026</h2>
+    <div class="separator"></div>
+
+    <p style="color:var(--muted);line-height:1.7;max-width:700px;margin-bottom:2rem;">
+      O álbum oficial da Copa do Mundo FIFA 2026™, produzido pela <strong style="color:#fff">Panini</strong>, é o <strong style="color:var(--gold)">maior da história das Copas</strong>. Com 112 páginas e 980 figurinhas, ele reflete a expansão do torneio para 48 seleções. Disponível desde <strong style="color:#fff">30 de abril de 2026</strong> em bancas, livrarias, supermercados, lotéricas e e-commerce. A produção na fábrica da Panini em Barueri (SP) gera <strong style="color:#fff">11 milhões de cromos por dia</strong>.
+    </p>
+
+    <div id="precos">
+      <div class="section-label">Todos os Produtos</div>
+      <h2 style="font-size:2.5rem">Versões e Preços</h2>
+      <div class="separator"></div>
+
+      <div class="album-products">
+
+        <div class="product-card pack">
+          <span class="product-badge" style="color:var(--green)">MAIS VENDIDO</span>
+          <div class="product-icon">📦</div>
+          <div class="product-name">Pacote de Figurinhas</div>
+          <div class="product-price green-c">R$ 7,00</div>
+          <div class="product-desc">7 cromos por envelope. Pacotes brancos no Brasil; prateados na América Latina.</div>
+          <div class="product-details">💡 R$ 1,00 por figurinha</div>
+        </div>
+
+        <div class="product-card bronze">
+          <span class="product-badge" style="color:#cd7f32">BÁSICO</span>
+          <div class="product-icon">📔</div>
+          <div class="product-name">Álbum Brochura</div>
+          <div class="product-price bronze-c">R$ 24,90</div>
+          <div class="product-desc">Versão mais simples e acessível. Capa flexível, 112 páginas, espaço para 980 cromos.</div>
+          <div class="product-details">📌 Disponível em bancas e lojas</div>
+        </div>
+
+        <div class="product-card silver">
+          <span class="product-badge" style="color:#bbb">POPULAR</span>
+          <div class="product-icon">📗</div>
+          <div class="product-name">Álbum Capa Dura</div>
+          <div class="product-price silver-c">R$ 74,90</div>
+          <div class="product-desc">Acabamento premium em capa dura. Mais resistente e durável para colecionadores.</div>
+          <div class="product-details">📌 Disponível em lojas e Panini.com.br</div>
+        </div>
+
+        <div class="product-card gold">
+          <span class="product-badge" style="color:var(--gold)">ESPECIAL</span>
+          <div class="product-icon">⭐</div>
+          <div class="product-name">Álbum Especial Prata/Ouro</div>
+          <div class="product-price gold-c">R$ 79,90</div>
+          <div class="product-desc">Edição especial com acabamentos diferenciados em prata ou ouro. Colecionável premium.</div>
+          <div class="product-details">📌 Edição limitada</div>
+        </div>
+
+        <div class="product-card platinum">
+          <span class="product-badge" style="color:#bf00ff">EXCLUSIVO</span>
+          <div class="product-icon">💜</div>
+          <div class="product-name">Box Premium</div>
+          <div class="product-price plat-c">R$ 359,90</div>
+          <div class="product-desc">Box especial com <strong style="color:#bf00ff">40 pacotes</strong> (280 figurinhas). Vendido exclusivamente no site oficial da Panini.</div>
+          <div class="product-details">🌐 Apenas em panini.com.br</div>
+        </div>
+
+        <div class="product-card adrenalyn">
+          <span class="product-badge" style="color:#00aaff">CARDS</span>
+          <div class="product-icon">🃏</div>
+          <div class="product-name">Adrenalyn XL™</div>
+          <div class="product-price blue-c">Variado</div>
+          <div class="product-desc">Linha de cards colecionáveis com mecânica de jogo. Complementa o álbum tradicional para fãs de cards.</div>
+          <div class="product-details">📌 Linha exclusiva Panini</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ONDE COMPRAR -->
+    <div style="margin-top:3rem">
+      <div class="section-label">Onde Comprar</div>
+      <h2 style="font-size:2.5rem">Pontos de Venda</h2>
+      <div class="separator"></div>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-card-icon">🏪</div>
+          <h3>Lojas Físicas</h3>
+          <p>Bancas de jornal, livrarias, supermercados, lojas de brinquedos, lotéricas e rede <strong>Oxxo</strong> por todo o Brasil.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon">💻</div>
+          <h3>E-commerce</h3>
+          <p>Site oficial <strong>Panini</strong> (panini.com.br), Panini Points, <strong>Magalu, Amazon, Mercado Livre</strong> e demais grandes marketplaces.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon">🔄</div>
+          <h3>Troca de Figurinhas</h3>
+          <p>Eventos presenciais em praças e shoppings em diversas cidades. Grupos de WhatsApp, aplicativos de troca e a própria plataforma da Panini.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon">📦</div>
+          <h3>Cromos Avulsos</h3>
+          <p>Para finalizar a coleção, é possível pedir <strong>figurinhas avulsas</strong> diretamente pelo site da Panini, sem depender da sorte nos envelopes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FIGURINHAS ESPECIAIS -->
+<section id="figurinhas">
+  <div class="section-label">Detalhes da Coleção</div>
+  <h2>Figurinhas e Cromos</h2>
+  <div class="separator"></div>
+
+  <p style="color:var(--muted);line-height:1.7;margin-bottom:2rem;max-width:700px">
+    Cada seleção tem aproximadamente <strong style="color:#fff">20 figurinhas</strong> no álbum: escudo da seleção, foto do técnico e 18 jogadores. Os três primeiros jogadores de cada país são impressos em versões especiais. A nova numeração é <strong style="color:#fff">por seleção</strong> (de 1 a ~20 por país), não mais sequencial global.
+  </p>
+
+  <div class="special-grid">
+    <div class="special-card">
+      <h4>🥉 Bronze</h4>
+      <p>1º jogador especial de cada seleção. Versão brilhante em acabamento bronze metálico.</p>
+    </div>
+    <div class="special-card">
+      <h4>🥈 Prata</h4>
+      <p>2º jogador especial de cada seleção. Acabamento prateado reluzente e exclusivo.</p>
+    </div>
+    <div class="special-card">
+      <h4>🥇 Ouro</h4>
+      <p>3º jogador especial — geralmente a maior estrela da seleção. Acabamento dourado premium.</p>
+    </div>
+    <div class="special-card">
+      <h4>🏆 Cromos de Competição</h4>
+      <p>Figurinhas dedicadas às sedes, estádios, mascote e identidade visual da Copa 2026.</p>
+    </div>
+    <div class="special-card">
+      <h4>⭐ 68 Especiais</h4>
+      <p>O álbum conta com 68 cromos especiais no total, distribuídos entre jogadores e elementos do torneio.</p>
+    </div>
+    <div class="special-card">
+      <h4>🇧🇷 Brasil no Álbum</h4>
+      <p>18 jogadores brasileiros. <strong>Neymar não está</strong>. Rodrygo e Militão estão, mas se lesionaram. Estêvão (lesionado) e Estêvão também incluídos.</p>
+    </div>
+  </div>
+
+  <!-- CUSTO PARA COMPLETAR -->
+  <div style="margin-top:3rem">
+    <div class="section-label">Estimativas</div>
+    <h2 style="font-size:2.5rem">Custo para Completar</h2>
+    <div class="separator"></div>
+    <table class="cost-table">
+      <thead>
+        <tr>
+          <th>Estratégia</th>
+          <th>Custo Estimado</th>
+          <th>Observação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Completar só comprando pacotes (mínimo teórico)</td>
+          <td><strong>~R$ 980</strong></td>
+          <td>Praticamente impossível sem repetidas</td>
+        </tr>
+        <tr>
+          <td>Completar com trocas eficientes</td>
+          <td><strong>~R$ 1.000–R$ 2.500</strong></td>
+          <td>Usando eventos e grupos de troca</td>
+        </tr>
+        <tr>
+          <td>Completar sem trocas (média com repetidas)</td>
+          <td><strong>~R$ 3.000–R$ 7.000</strong></td>
+          <td>Depende da sorte com os pacotes</td>
+        </tr>
+        <tr>
+          <td>Box Premium (40 pacotes)</td>
+          <td><strong>R$ 359,90</strong></td>
+          <td>280 figurinhas; ótimo para começar</td>
+        </tr>
+        <tr>
+          <td>Cromos avulsos (completar as últimas 30–40)</td>
+          <td><strong>~R$ 50–R$ 150</strong></td>
+          <td>Opção mais econômica para o final</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.82rem;color:var(--muted);margin-top:0.8rem;">⚠️ Valores estimados. Matemáticos calcularam que é "mais fácil ganhar na Mega-Sena do que completar o álbum sem uma figurinha repetida".</p>
+  </div>
+</section>
+
+<!-- GRUPOS -->
+<section id="grupos" style="padding-top:0">
+  <div class="section-label">Chaves</div>
+  <h2>Os 12 Grupos da Copa</h2>
+  <div class="separator"></div>
+  <div class="grupos-grid">
+
+    <div class="grupo-card">
+      <div class="grupo-header">
+        <div class="grupo-letra">A</div>
+        <div>
+          <div style="font-family:'Barlow Condensed';font-weight:700;font-size:0.9rem;color:var(--muted)">Abertura: México 🇲🇽 x África do Sul 🇿🇦</div>
+        </div>
+      </div>
+      <div class="grupo-body">
+        <div class="grupo-team"><span class="flag">🇲🇽</span> México</div>
+        <div class="grupo-team"><span class="flag">🇿🇦</span> África do Sul</div>
+        <div class="grupo-team"><span class="flag">🇰🇷</span> Coreia do Sul</div>
+        <div class="grupo-team"><span class="flag">🇨🇿</span> República Tcheca</div>
+      </div>
+    </div>
+
+    <div class="grupo-card">
+      <div class="grupo-header">
+        <div class="grupo-letra">B</div>
+        <div>
+          <div style="font-family:'Barlow Condensed';font-weight:700;font-size:0.9rem;color:var(--muted)">Toronto: Canadá 🇨🇦 x Bósnia</div>
+        </div>
+      </div>
+      <div class="grupo-body">
+        <div class="grupo-team"><span class="flag">🇨🇦</span> Canadá</div>
+        <div class="grupo-team"><span class="flag">🇧🇦</span> Bósnia e Herzegovina</div>
+        <div class="grupo-team"><span class="flag">🇶🇦</span> Catar</div>
+        <div class="grupo-team"><span class="flag">🇨🇭</span> Suíça</div>
+      </div>
+    </div>
+
+    <div class="grupo-card" style="border-color:rgba(255,215,0,0.3);">
+      <div class="grupo-header" style="background:linear-gradient(135deg,rgba(180,120,0,0.4),rgba(0,48,135,0.5))">
+        <div class="grupo-letra" style="color:#fff">C</div>
+        <div>
+          <div style="font-family:'Barlow Condensed';font-weight:700;font-size:0.9rem;color:var(--gold)">🇧🇷 GRUPO DO BRASIL</div>
+        </div>
+      </div>
+      <div class="grupo-body">
+        <div class="grupo-team" style="color:var(--gold)"><span class="flag">🇧🇷</span> <strong>Brasil</strong></div>
+        <div class="grupo-team"><span class="flag">🇲🇦</span> Marrocos</div>
+        <div class="grupo-team"><span class="flag">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span> Escócia</div>
+        <div class="grupo-team"><span class="flag">🇭🇹</span> Haiti</div>
+      </div>
+    </div>
+
+    <div class="grupo-card">
+      <div class="grupo-header">
+        <div class="grupo-letra">D</div>
+        <div><div style="font-family:'Barlow Condensed';font-weight:700;font-size:0.9rem;color:var(--muted)">LA: EUA x Paraguai</div></div>
+      </div>
+      <div class="grupo-body">
+        <div class="grupo-team"><span class="flag">🇺🇸</span> Estados Unidos</div>
+        <div class="grupo-team"><span class="flag">🇵🇾</span> Paraguai</div>
+        <div class="grupo-team"><span class="flag">🇦🇺</span> Austrália</div>
+        <div class="grupo-team"><span class="flag">🇹🇷</span> Turquia</div>
+      </div>
+    </div>
+
+    <div class="grupo-card">
+      <div class="grupo-header">
+        <div class="grupo-letra">E</div>
+        <div><div style="font-family:'Barlow Condensed';font-weight:700;font-size:0.9rem;color:var(--muted)">Grupo da Alemanha</div></div>
+      </div>
+      <div class="grupo-body">
+        <div class="grupo-team"><span class="flag">🇩🇪</span> Alemanha</div>
+        <div class="grupo-team"><span class="flag">🇨🇮</span> Costa do Marfim</div>
+        <div class="grupo-team"><span class="flag">🇪🇨</span> Equador</div>
+        <div class="grupo-team"><span class="flag">🇨🇼</span> Curaçao</div>
+      </div>
+    </div>
+
+    <div class="grupo-card">
+      <div class="grupo-header">
+        <div class="grupo-letra">F</div>
+        <div><div style="font-family:'Barlow Condensed';font-weight:700;font-size:0.9rem;color:var(--muted)">Grupo dos Países Baixos</div></div>
+      </div>
+      <div class="grupo-body">
+        <div class="grupo-team"><span class="flag">🇳🇱</span> Holanda</div>
+        <div class="grupo-team"><span class="flag">🇯🇵</span> Japão</div>
+        <div class="grupo-team"><span class="flag">🇸🇪</span> Suécia</div>
+        <div class="grupo-team"><span class="flag">🇹🇳</span> Tunísia</div>
+      </div>
+    </div>
+
+    <div class="grupo-card">
+      <div class="grupo-header">
+        <div class="grupo-letra">G</div>
+        <div><div style="font-family:'Barlow Condensed';font-weight:700;font-size:0.9rem;color:var(--muted)">Grupo da Bélgica</div></div>
+      </div>
+      <div class="grupo-body">
+        <div class="grupo-team"><span class="flag">🇧🇪</span> Bélgica</div>
+        <div class="grupo-team"><span class="flag">🇮🇷</span> Irã</div>
+        <div class="grupo-team"><span class="flag">🇪🇬</span> Egito</div>
+        <div class="grupo-team"><span class="flag">🇳🇿</span> Nova Zelândia</div>
+      </div>
+    </div>
+
+    <div class="grupo-card">
+      <div class="grupo-header">
+        <div class="grupo-letra">H</div>
+        <div><div style="font-family:'Barlow Condensed';font-weight:700;font-size:0.9rem;color:var(--muted)">Grupo da Espanha</div></div>
+      </div>
+      <div class="grupo-body">
+        <div class="grupo-team"><span class="flag">🇪🇸</span> Espanha</div>
+        <div class="grupo-team"><span class="flag">🇺🇾</span> Uruguai</div>
+        <div class="grupo-team"><span class="flag">🇸🇦</span> Arábia Saudita</div>
+        <div class="grupo-team"><span class="flag">🇨🇻</span> Cabo Verde</div>
+      </div>
+    </div>
+
+    <div class="grupo-card">
+      <div class="grupo-header">
+        <div class="grupo-letra">I</div>
+        <div><div style="font-family:'Barlow Condensed';font-weight:700;font-size:0.9rem;color:var(--muted)">Grupo da França</div></div>
+      </div>
+      <div class="grupo-body">
+        <div class="grupo-team"><span class="flag">🇫🇷</span> França</div>
+        <div class="grupo-team"><span class="flag">🇳🇴</span> Noruega</div>
+        <div class="grupo-team"><span class="flag">🇸🇳</span> Senegal</div>
+        <div class="grupo-team"><span class="flag">🇮🇶</span> Iraque</div>
+      </div>
+    </div>
+
+    <div class="grupo-card">
+      <div class="grupo-header">
+        <div class="grupo-letra">J</div>
+        <div><div style="font-family:'Barlow Condensed';font-weight:700;font-size:0.9rem;color:var(--muted)">Grupo da Argentina (Campeã)</div></div>
+      </div>
+      <div class="grupo-body">
+        <div class="grupo-team"><span class="flag">🇦🇷</span> Argentina</div>
+        <div class="grupo-team"><span class="flag">🇩🇿</span> Argélia</div>
+        <div class="grupo-team"><span class="flag">🇦🇹</span> Áustria</div>
+        <div class="grupo-team"><span class="flag">🇯🇴</span> Jordânia</div>
+      </div>
+    </div>
+
+    <div class="grupo-card">
+      <div class="grupo-header">
+        <div class="grupo-letra">K</div>
+        <div><div style="font-family:'Barlow Condensed';font-weight:700;font-size:0.9rem;color:var(--muted)">Grupo de Portugal</div></div>
+      </div>
+      <div class="grupo-body">
+        <div class="grupo-team"><span class="flag">🇵🇹</span> Portugal</div>
+        <div class="grupo-team"><span class="flag">🇨🇴</span> Colômbia</div>
+        <div class="grupo-team"><span class="flag">🇨🇩</span> RD Congo</div>
+        <div class="grupo-team"><span class="flag">🇺🇿</span> Uzbequistão</div>
+      </div>
+    </div>
+
+    <div class="grupo-card">
+      <div class="grupo-header">
+        <div class="grupo-letra">L</div>
+        <div><div style="font-family:'Barlow Condensed';font-weight:700;font-size:0.9rem;color:var(--muted)">Grupo da Inglaterra</div></div>
+      </div>
+      <div class="grupo-body">
+        <div class="grupo-team"><span class="flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span> Inglaterra</div>
+        <div class="grupo-team"><span class="flag">🇭🇷</span> Croácia</div>
+        <div class="grupo-team"><span class="flag">🇬🇭</span> Gana</div>
+        <div class="grupo-team"><span class="flag">🇵🇦</span> Panamá</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CALENDÁRIO CHAVE -->
+<div class="sedes-bg section-full" id="calendario">
+  <section>
+    <div class="section-label">Datas Importantes</div>
+    <h2>Calendário da Copa</h2>
+    <div class="separator"></div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="tl-date">30 de Abril de 2026</div>
+        <div class="tl-text"><strong>Lançamento do Álbum Panini</strong> — Figurinhas chegam às bancas em todo o Brasil.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-date">11 de Junho de 2026 — 16h (Brasília)</div>
+        <div class="tl-text"><strong>Jogo de Abertura:</strong> México 🇲🇽 x África do Sul 🇿🇦 — Estádio Azteca, Cidade do México.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-date">12 de Junho de 2026</div>
+        <div class="tl-text"><strong>Canadá x Bósnia</strong> (Toronto) · <strong>EUA x Paraguai</strong> (Los Angeles)</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-date">13 de Junho de 2026 — 19h (Brasília)</div>
+        <div class="tl-text">⭐ <strong>Brasil 🇧🇷 x Marrocos 🇲🇦</strong> — Nova York. Estreia do Brasil na Copa!</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-date">Junho – Julho 2026</div>
+        <div class="tl-text"><strong>Fase de Grupos</strong> — 48 jogos disputados. Três jogos simultâneos em vários dias.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-date">Final de Junho / Início de Julho</div>
+        <div class="tl-text"><strong>Oitavas de Final</strong> — 32 seleções entram no mata-mata eliminatório.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-date">Início de Julho</div>
+        <div class="tl-text"><strong>Quartas de Final</strong> — As 8 seleções mais fortes disputam as vagas para o top 4.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-date">Meados de Julho</div>
+        <div class="tl-text"><strong>Semifinais</strong> — 3º Lugar também tem seu jogo de encerramento.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-date">19 de Julho de 2026 🏆</div>
+        <div class="tl-text"><strong>GRANDE FINAL</strong> — MetLife Stadium, East Rutherford (Nova York / New Jersey). Capacidade: 82 mil+ torcedores.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- DICAS -->
+<section id="dicas">
+  <div class="section-label">Guia do Colecionador</div>
+  <h2>Dicas para o Álbum</h2>
+  <div class="separator"></div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">🚀</div>
+      <div class="tip-text">
+        <h4>Comece com o Box</h4>
+        <p>O Box Premium (R$ 359,90) com 40 pacotes é ótimo para montar a base do álbum rapidamente.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🔄</div>
+      <div class="tip-text">
+        <h4>Troque Cedo</h4>
+        <p>Quanto mais cedo você trocar, mais fácil achar quem tenha as figurinhas que faltam. Evite guardar repetidas por tempo demais.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📱</div>
+      <div class="tip-text">
+        <h4>Grupos Online</h4>
+        <p>Entre em grupos do WhatsApp e Telegram de troca de figurinhas. A rede de trocas acelera muito a conclusão.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🏬</div>
+      <div class="tip-text">
+        <h4>Eventos Panini</h4>
+        <p>A Panini organiza eventos presenciais em shoppings e praças. São ótimas oportunidades para troca e colecionadores se encontrarem.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📦</div>
+      <div class="tip-text">
+        <h4>Avulsos para o Final</h4>
+        <p>Para as últimas 30-40 figurinhas, peça avulsas no site da Panini. Muito mais barato do que comprar pacotes na sorte.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">⚠️</div>
+      <div class="tip-text">
+        <h4>Cuidado com Golpes</h4>
+        <p>Golpistas usam álbuns e figurinhas como isca. Compre apenas de fontes confiáveis (Panini, grandes varejistas).</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">💰</div>
+      <div class="tip-text">
+        <h4>Planeje o Orçamento</h4>
+        <p>Reserve entre R$ 1.000 e R$ 2.500 para completar com trocas. Sem trocas, o custo pode passar de R$ 5.000.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🔢</div>
+      <div class="tip-text">
+        <h4>Nova Numeração</h4>
+        <p>Em 2026, as figurinhas são numeradas por seleção (1 a ~20), não sequencialmente. Atenção na hora de organizar!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOGADORES -->
+<div class="players-bg section-full" id="jogadores">
+  <section>
+    <div class="section-label">Todos os 864 Jogadores do Álbum</div>
+    <h2>Lista Completa por País</h2>
+    <div class="separator"></div>
+    <p style="color:var(--muted);margin-bottom:1.5rem;font-size:0.9rem;">
+      Numeração conforme o álbum Panini 2026 (por seleção). Os jogadores 1, 2 e 3 de cada país possuem versões em cromos especiais (Bronze, Prata e Ouro).
+    </p>
+
+    <div class="search-bar">
+      <input class="search-input" type="text" id="searchInput" placeholder="🔍  Buscar jogador ou país..." oninput="filterPlayers()">
+    </div>
+
+    <div class="players-accordion" id="accordion">
+
+      <!-- GRUPO A -->
+      <div style="margin:1rem 0 0.3rem;font-family:'Bebas Neue';font-size:1.5rem;color:var(--gold);letter-spacing:0.05em">⚽ Grupo A</div>
+
+      <!-- MÉXICO -->
+      <div class="country-accordion" data-country="México">
+        <div class="country-acc-header" onclick="toggleAcc(this)">
+          <span class="country-acc-flag">🇲🇽</span>
+          <span class="country-acc-name">México</span>
+          <span class="country-acc-group">Grupo A</span>
+          <span class="country-acc-arrow">▼</span>
+        </div>
+        <div class="country-acc-body">
+          <div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Luis Malagón</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Johan Vásquez</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Jorge Sánchez</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">César Montes</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Jesús Gallardo</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Israel Reyes</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Diego Lainez</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Carlos Rodríguez</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Edson Álvarez</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Orbelín Pineda</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Marcel Ruiz</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Érick Sánchez</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Hirving Lozano</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Santiago Giménez</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Raúl Jiménez</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Alexis Vega</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Roberto Alvarado</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">César Huerta</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ÁFRICA DO SUL -->
+      <div class="country-accordion" data-country="África do Sul">
+        <div class="country-acc-header" onclick="toggleAcc(this)">
+          <span class="country-acc-flag">🇿🇦</span>
+          <span class="country-acc-name">África do Sul</span>
+          <span class="country-acc-group">Grupo A</span>
+          <span class="country-acc-arrow">▼</span>
+        </div>
+        <div class="country-acc-body">
+          <div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Ronwen Williams</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Sipho Chaine</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Aubrey Modiba</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Samukele Kabini</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Mbekezeli Mbokazi</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Khulumani Ndamane</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Siyabonga Ngezana</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Khuliso Mudau</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Nkosinathi Sibisi</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Teboho Mokoena</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Thalente Mbatha</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Bathuisi Aubaas</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Yaya Sithole</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Sipho Mbule</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Lyle Foster</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Ioraam Rayners</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Mohau Nkota</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Oswin Appolis</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COREIA DO SUL -->
+      <div class="country-accordion" data-country="Coreia do Sul">
+        <div class="country-acc-header" onclick="toggleAcc(this)">
+          <span class="country-acc-flag">🇰🇷</span>
+          <span class="country-acc-name">Coreia do Sul</span>
+          <span class="country-acc-group">Grupo A</span>
+          <span class="country-acc-arrow">▼</span>
+        </div>
+        <div class="country-acc-body">
+          <div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Hyeon-woo Jo</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Seung-Gyu Kim</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Min-jae Kim</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Yu-min Cho</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Young-woo Seol</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Han-beom Lee</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Tae-seok Lee</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Myung-jae Lee</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Jae-sung Lee</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">In-beom Hwang</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Kang-in Lee</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Seung-ho Paik</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Jens Castrop</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Dong-gyeong Lee</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Gue-sung Cho</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Heung-min Son</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Hee-chan Hwang</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Hyeon-Gyu Oh</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REPÚBLICA TCHECA -->
+      <div class="country-accordion" data-country="República Tcheca">
+        <div class="country-acc-header" onclick="toggleAcc(this)">
+          <span class="country-acc-flag">🇨🇿</span>
+          <span class="country-acc-name">República Tcheca</span>
+          <span class="country-acc-group">Grupo A</span>
+          <span class="country-acc-arrow">▼</span>
+        </div>
+        <div class="country-acc-body">
+          <div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Matěj Kovář</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Jindřich Staněk</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Ladislav Krejčí</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Vladimír Coufal</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Jaroslav Zelený</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Tomáš Holeš</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">David Zima</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Michal Sadílek</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Lukáš Provod</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Lukáš Červ</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Tomáš Souček</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Pavel Šulc</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Matěj Vydra</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Vasil Kušej</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Tomáš Chorý</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Václav Černý</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Adam Hložek</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Patrik Schick</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin:1.2rem 0 0.3rem;font-family:'Bebas Neue';font-size:1.5rem;color:var(--gold);letter-spacing:0.05em">⚽ Grupo B</div>
+
+      <!-- CANADÁ -->
+      <div class="country-accordion" data-country="Canadá">
+        <div class="country-acc-header" onclick="toggleAcc(this)">
+          <span class="country-acc-flag">🇨🇦</span>
+          <span class="country-acc-name">Canadá</span>
+          <span class="country-acc-group">Grupo B</span>
+          <span class="country-acc-arrow">▼</span>
+        </div>
+        <div class="country-acc-body">
+          <div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Dayne St. Clair</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Alphonso Davies</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Alistair Johnston</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Samuel Adekugbe</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Richie Laryea</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Derek Cornelius</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Moïse Bombito</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Kamal Miller</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Stephen Eustáquio</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Ismaël Koné</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Jonathan Osorio</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Jacob Shaffelburg</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Mathieu Choinière</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Niko Sigur</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Tajon Buchanan</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Liam Millar</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Cyle Larin</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Jonathan David</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BÓSNIA -->
+      <div class="country-accordion" data-country="Bósnia e Herzegovina">
+        <div class="country-acc-header" onclick="toggleAcc(this)">
+          <span class="country-acc-flag">🇧🇦</span>
+          <span class="country-acc-name">Bósnia e Herzegovina</span>
+          <span class="country-acc-group">Grupo B</span>
+          <span class="country-acc-arrow">▼</span>
+        </div>
+        <div class="country-acc-body">
+          <div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Nikola Vasilj</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Amar Dedić</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Sead Kolašinac</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Tarik Muharemović</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Nihad Mujakić</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Nikola Katić</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Amir Hadžiahmetović</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Benjamin Tahirović</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Armin Gigović</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Ivan Šunjić</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Ivan Bašić</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Dženis Burnić</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Esmir Bajraktarević</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Amar Memić</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Ermedin Demirović</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Edin Džeko</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Samed Baždar</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Haris Tabaković</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATAR -->
+      <div class="country-accordion" data-country="Catar">
+        <div class="country-acc-header" onclick="toggleAcc(this)">
+          <span class="country-acc-flag">🇶🇦</span>
+          <span class="country-acc-name">Catar</span>
+          <span class="country-acc-group">Grupo B</span>
+          <span class="country-acc-arrow">▼</span>
+        </div>
+        <div class="country-acc-body">
+          <div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Meshaal Barsham</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Sultan Albrake</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Lucas Mendes</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Homam Ahmed</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Boualem Khoukhi</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Pedro Miguel</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Tarek Salman</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Mohamed Al-Mannai</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Karim Boudiaf</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Assim Madibo</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Ahmed Fatehi</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Mohammed Waad</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Abdulaziz Hatem</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Hassan Al-Haydos</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Edmilson Junior</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Akram Hassan Afif</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Ahmed Al Ganehi</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Almoez Ali</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUÍÇA -->
+      <div class="country-accordion" data-country="Suíça">
+        <div class="country-acc-header" onclick="toggleAcc(this)">
+          <span class="country-acc-flag">🇨🇭</span>
+          <span class="country-acc-name">Suíça</span>
+          <span class="country-acc-group">Grupo B</span>
+          <span class="country-acc-arrow">▼</span>
+        </div>
+        <div class="country-acc-body">
+          <div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Gregor Kobel</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Yvon Mvogo</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Manuel Akanji</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Ricardo Rodriguez</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Nico Elvedi</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Aurèle Amenda</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Silvan Widmer</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Granit Xhaka</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Denis Zakaria</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Remo Freuler</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Fabian Rieder</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Ardon Jashari</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Johan Manzambi</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Michel Aebischer</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Breel Embolo</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Ruben Vargas</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Dan Ndoye</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Zeki Amdouni</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin:1.2rem 0 0.3rem;font-family:'Bebas Neue';font-size:1.5rem;color:var(--gold);letter-spacing:0.05em">⚽ Grupo C — 🇧🇷 GRUPO DO BRASIL</div>
+
+      <!-- BRASIL -->
+      <div class="country-accordion" data-country="Brasil" style="border-color:rgba(255,215,0,0.3)">
+        <div class="country-acc-header" onclick="toggleAcc(this)" style="background:linear-gradient(135deg,rgba(0,100,0,0.3),rgba(0,0,80,0.3))">
+          <span class="country-acc-flag">🇧🇷</span>
+          <span class="country-acc-name" style="color:var(--gold)">Brasil ⭐</span>
+          <span class="country-acc-group">Grupo C</span>
+          <span class="country-acc-arrow">▼</span>
+        </div>
+        <div class="country-acc-body open">
+          <div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Alisson 🥉</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Bento 🥈</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Marquinhos 🥇</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Éder Militão</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Gabriel Magalhães</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Danilo</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Wesley</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Lucas Paquetá</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Casemiro</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Bruno Guimarães</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Luiz Henrique</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Vinícius Júnior</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Rodrygo</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">João Pedro</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Matheus Cunha</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Gabriel Martinelli</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Raphinha</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Estêvão</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MARROCOS -->
+      <div class="country-accordion" data-country="Marrocos">
+        <div class="country-acc-header" onclick="toggleAcc(this)">
+          <span class="country-acc-flag">🇲🇦</span>
+          <span class="country-acc-name">Marrocos</span>
+          <span class="country-acc-group">Grupo C</span>
+          <span class="country-acc-arrow">▼</span>
+        </div>
+        <div class="country-acc-body">
+          <div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Yassine Bounou</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Munir El Kajoui</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Achraf Hakimi</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Noussair Mazraoui</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Nayef Aguerd</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Romain Saïss</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Jawad El Yamiq</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Adam Masina</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Sofyan Amrabat</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Azzedine Ounahi</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Eliesse Ben Seghir</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Bilal El Khannouss</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Ismael Saibari</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Youssef En-Nesyri</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Abde Ezzalzouli</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Soufiane Rahimi</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Brahim Díaz</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Ayoub El Kaabi</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ESCÓCIA -->
+      <div class="country-accordion" data-country="Escócia">
+        <div class="country-acc-header" onclick="toggleAcc(this)">
+          <span class="country-acc-flag">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span>
+          <span class="country-acc-name">Escócia</span>
+          <span class="country-acc-group">Grupo C</span>
+          <span class="country-acc-arrow">▼</span>
+        </div>
+        <div class="country-acc-body">
+          <div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Angus Gunn</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Jack Hendry</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Kieran Tierney</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Aaron Hickey</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Andrew Robertson</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Scott McKenna</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">John Souttar</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Anthony Ralston</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Grant Hanley</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Scott McTominay</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Billy Gilmour</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Lewis Ferguson</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Ryan Christie</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Kenny McLean</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">John McGinn</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Lyndon Dykes</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Che Adams</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Ben Gannon-Doak</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HAITI -->
+      <div class="country-accordion" data-country="Haiti">
+        <div class="country-acc-header" onclick="toggleAcc(this)">
+          <span class="country-acc-flag">🇭🇹</span>
+          <span class="country-acc-name">Haiti</span>
+          <span class="country-acc-group">Grupo C</span>
+          <span class="country-acc-arrow">▼</span>
+        </div>
+        <div class="country-acc-body">
+          <div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Johny Placide</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Carlens Arcus</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Martin Expérience</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Jean-Kevin Duverne</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Ricardo Adé</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Duke Lacroix</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Garven Metusala</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Hannes Delcroix</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Leverton Pierre</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Danley Jean Jacques</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Jean-Ricner Bellegarde</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Christopher Attys</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Derrick Etienne Jr.</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Josué Casimir</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Ruben Providence</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Duckens Nazon</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Louicius Deedson</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Frantzdy Pierrot</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin:1.2rem 0 0.3rem;font-family:'Bebas Neue';font-size:1.5rem;color:var(--gold);letter-spacing:0.05em">⚽ Grupo D</div>
+
+      <!-- EUA -->
+      <div class="country-accordion" data-country="Estados Unidos">
+        <div class="country-acc-header" onclick="toggleAcc(this)">
+          <span class="country-acc-flag">🇺🇸</span>
+          <span class="country-acc-name">Estados Unidos</span>
+          <span class="country-acc-group">Grupo D</span>
+          <span class="country-acc-arrow">▼</span>
+        </div>
+        <div class="country-acc-body">
+          <div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Matt Freese</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Chris Richards</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Tim Ream</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Mark McKenzie</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Alex Freeman</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Antonee Robinson</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Tyler Adams</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Tanner Tessmann</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Weston McKennie</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Christian Roldan</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Timothy Weah</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Diego Luna</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Malik Tillman</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Christian Pulisic</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Brenden Aaronson</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Ricardo Pepi</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Haji Wright</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Folarin Balogun</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PARAGUAI -->
+      <div class="country-accordion" data-country="Paraguai">
+        <div class="country-acc-header" onclick="toggleAcc(this)">
+          <span class="country-acc-flag">🇵🇾</span>
+          <span class="country-acc-name">Paraguai</span>
+          <span class="country-acc-group">Grupo D</span>
+          <span class="country-acc-arrow">▼</span>
+        </div>
+        <div class="country-acc-body">
+          <div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Roberto Fernández</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Orlando Gill</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Gustavo Gómez</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Fabián Balbuena</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Juan José Cáceres</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Omar Alderete</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Junior Alonso</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Mathías Villasanti</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Diego Gómez</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Damián Bobadilla</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Andrés Cubas</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Matías Galarza</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Julio Enciso</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">–</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">–</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">–</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">–</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">–</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AUSTRÁLIA -->
+      <div class="country-accordion" data-country="Austrália">
+        <div class="country-acc-header" onclick="toggleAcc(this)">
+          <span class="country-acc-flag">🇦🇺</span>
+          <span class="country-acc-name">Austrália</span>
+          <span class="country-acc-group">Grupo D</span>
+          <span class="country-acc-arrow">▼</span>
+        </div>
+        <div class="country-acc-body">
+          <div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Mathew Ryan</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Joe Gauci</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Harry Souttar</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Alessandro Circati</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Jordan Bos</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Aziz Behich</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Cameron Burgess</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Lewis Miller</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Milos Degenek</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Jackson Irvine</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Riley McGree</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Aiden O'Neill</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Connor Metcalfe</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Patrick Yazbek</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Craig Goodwin</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Kusini Yengi</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Nestory Irankunda</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Mohamed Touré</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TURQUIA -->
+      <div class="country-accordion" data-country="Turquia">
+        <div class="country-acc-header" onclick="toggleAcc(this)">
+          <span class="country-acc-flag">🇹🇷</span>
+          <span class="country-acc-name">Turquia</span>
+          <span class="country-acc-group">Grupo D</span>
+          <span class="country-acc-arrow">▼</span>
+        </div>
+        <div class="country-acc-body">
+          <div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Ugurcan Cakir</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Mert Muldur</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Zeki Celik</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Abdulkerim Bardakci</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Caglar Soyuncu</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Merih Demiral</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Ferdi Kadioglu</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Kaan Ayhan</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Ismail Yuksek</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Hakan Calhanoglu</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Orkun Kokcu</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Arda Güler</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Irfan Can Kahvecu</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Yunus Akgun</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Can Uzun</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Baris Alper Yilmaz</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Kerem Akturkoglu</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Kenan Yildiz</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin:1.2rem 0 0.3rem;font-family:'Bebas Neue';font-size:1.5rem;color:var(--gold);letter-spacing:0.05em">⚽ Grupo E</div>
+      <!-- ALEMANHA -->
+      <div class="country-accordion" data-country="Alemanha">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇩🇪</span><span class="country-acc-name">Alemanha</span><span class="country-acc-group">Grupo E</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Marc-André ter Stegen</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Jonathan Tah</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">David Raum</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Nico Schlotterbeck</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Antonio Rüdiger</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Waldemar Anton</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Ridle Baku</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Maximilian Mittelstädt</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Joshua Kimmich</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Florian Wirtz</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Felix Nmecha</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Leon Goretzka</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Jamal Musiala</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Serge Gnabry</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Kai Havertz</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Leroy Sané</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Karim Adeyemi</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Nick Woltemade</span></div>
+        </div></div>
+      </div>
+      <!-- COSTA DO MARFIM -->
+      <div class="country-accordion" data-country="Costa do Marfim">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇨🇮</span><span class="country-acc-name">Costa do Marfim</span><span class="country-acc-group">Grupo E</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Yahia Fofana</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Ghislain Konan</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Wilfried Singo</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Odilon Kossounou</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Evan Ndicka</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Willy Boly</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Emmanuel Agbadou</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Ousmane Diomande</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Franck Kessié</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Seko Fofana</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Ibrahim Sangaré</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Jean-Philippe Gbamin</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Amad Diallo</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Sébastien Haller</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Simon Adingra</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Yan Diomande</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Evann Guessand</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Oumar Diakité</span></div>
+        </div></div>
+      </div>
+      <!-- EQUADOR -->
+      <div class="country-accordion" data-country="Equador">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇪🇨</span><span class="country-acc-name">Equador</span><span class="country-acc-group">Grupo E</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Hernán Galíndez</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Gonzalo Valle</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Piero Hincapié</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Pervis Estupiñán</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Willian Pacho</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Ángelo Preciado</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Joel Ordóñez</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Moisés Caicedo</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Alan Franco</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Kendry Páez</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Pedro Vite</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">John Yeboah</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Leonardo Campana</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Gonzalo Plata</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Nilson Angulo</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Alan Minda</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Kevin Rodríguez</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Enner Valencia</span></div>
+        </div></div>
+      </div>
+      <!-- CURAÇAO -->
+      <div class="country-accordion" data-country="Curaçao">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇨🇼</span><span class="country-acc-name">Curaçao</span><span class="country-acc-group">Grupo E</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Eloy Room</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Armando Obispo</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Sherel Floranus</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Jurien Gaari</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Joshua Brenet</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Roshon Van Eijma</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Shurandy Sambo</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Livano Comenencia</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Godfried Roemeratoe</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Juninho Bacuna</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Leandro Bacuna</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Tahith Chong</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Kenji Gorré</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Jearl Margaritha</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Jurgen Locadia</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Jeremy Antonisse</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Gervane Kastaneer</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Sontje Hansen</span></div>
+        </div></div>
+      </div>
+
+      <div style="margin:1.2rem 0 0.3rem;font-family:'Bebas Neue';font-size:1.5rem;color:var(--gold);letter-spacing:0.05em">⚽ Grupos F-L (Clique para expandir)</div>
+
+      <!-- HOLANDA -->
+      <div class="country-accordion" data-country="Holanda Países Baixos">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇳🇱</span><span class="country-acc-name">Holanda (Países Baixos)</span><span class="country-acc-group">Grupo F</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Bart Verbruggen</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Virgil van Dijk</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Micky van de Ven</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Jurriën Timber</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Denzel Dumfries</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Nathan Aké</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Jeremie Frimpong</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Jan Paul van Hecke</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Tijjani Reijnders</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Ryan Gravenberch</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Teun Koopmeiners</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Frenkie de Jong</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Xavi Simons</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Justin Kluivert</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Memphis Depay</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Donyell Malen</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Wout Weghorst</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Cody Gakpo</span></div>
+        </div></div>
+      </div>
+      <!-- JAPÃO -->
+      <div class="country-accordion" data-country="Japão">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇯🇵</span><span class="country-acc-name">Japão</span><span class="country-acc-group">Grupo F</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Zion Suzuki</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Henry Mochizuki</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Ayumu Seko</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Junnosuke Suzuki</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Shogo Taniguchi</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Tsuyoshi Watanabe</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Kaishu Sano</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Yuki Soma</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Ao Tanaka</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Daichi Kamada</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Takefusa Kubo</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Ritsu Doan</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Keito Nakamura</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Takumi Minamino</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Shuto Machino</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Junya Ito</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Koki Ogawa</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Ayase Ueda</span></div>
+        </div></div>
+      </div>
+      <!-- SUÉCIA -->
+      <div class="country-accordion" data-country="Suécia">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇸🇪</span><span class="country-acc-name">Suécia</span><span class="country-acc-group">Grupo F</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Victor Johansson</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Isak Hien</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Gabriel Gudmundsson</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Emil Holm</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Victor Nilsson Lindelöf</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Gustaf Lagerbielke</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Lucas Bergvall</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Hugo Larsson</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Jesper Karlström</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Yasin Ayari</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Mattias Svanberg</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Daniel Svensson</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Ken Sema</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Roony Bardghji</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Dejan Kulusevski</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Anthony Elanga</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Alexander Isak</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Viktor Gyökeres</span></div>
+        </div></div>
+      </div>
+      <!-- TUNÍSIA -->
+      <div class="country-accordion" data-country="Tunísia">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇹🇳</span><span class="country-acc-name">Tunísia</span><span class="country-acc-group">Grupo F</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Bechir Ben Said</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Aymen Dahmen</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Van Valery</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Montassar Talbi</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Yassine Meriah</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Ali Abdi</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Dylan Bronn</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Ellyes Skhiri</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Aissa Laidouni</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Ferjani Sassi</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Mohamed Ali Ben Romdhane</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Hannibal Mejbri</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Elias Achouri</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Elias Saad</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Hazem Mastouri</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Ismael Gharbi</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Sayfallah Ltaief</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Naim Sliti</span></div>
+        </div></div>
+      </div>
+
+      <!-- BÉLGICA -->
+      <div class="country-accordion" data-country="Bélgica">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇧🇪</span><span class="country-acc-name">Bélgica</span><span class="country-acc-group">Grupo G</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Thibaut Courtois</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Arthur Theate</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Timothy Castagne</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Zeno Debast</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Brandon Mechele</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Maxim De Cuyper</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Thomas Meunier</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Youri Tielemans</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Amadou Onana</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Nicolas Raskin</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Alexis Saelemaekers</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Hans Vanaken</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Kevin De Bruyne</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Jérémy Doku</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Charles De Ketelaere</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Leandro Trossard</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Loïs Openda</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Romelu Lukaku</span></div>
+        </div></div>
+      </div>
+      <!-- EGITO -->
+      <div class="country-accordion" data-country="Egito">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇪🇬</span><span class="country-acc-name">Egito</span><span class="country-acc-group">Grupo G</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Mohamed El Shenawy</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Mohamed Hany</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Mohamed Hamdy</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Yasser Ibrahim</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Khaled Sobhi</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Ramy Rabia</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Hossam Abdelmaguid</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Ahmed Fatouh</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Marwan Attia</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Zizo</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Hamdy Fathy</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Mohamed Lasheen</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Emam Ashour</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Osama Faisal</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Mohamed Salah</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Mostafa Mohamed</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Trezeguet</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Omar Marmoush</span></div>
+        </div></div>
+      </div>
+      <!-- IRÃ -->
+      <div class="country-accordion" data-country="Irã">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇮🇷</span><span class="country-acc-name">Irã</span><span class="country-acc-group">Grupo G</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Alireza Beiranvand</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Morteza Pouraliganji</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Ehsan Hajsafi</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Milad Mohammadi</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Shoja Khalilzadeh</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Ramin Rezaeian</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Hossein Kanaani</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Sadegh Moharrami</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Saleh Hardani</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Saeed Ezatolahi</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Saman Ghoddos</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Omid Noorafkan</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Roozbeh Cheshmi</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Mohammad Mohebi</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Sardar Azmoun</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Mehdi Taremi</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Alireza Jahanbakhsh</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Ali Gholizadeh</span></div>
+        </div></div>
+      </div>
+      <!-- NOVA ZELÂNDIA -->
+      <div class="country-accordion" data-country="Nova Zelândia">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇳🇿</span><span class="country-acc-name">Nova Zelândia</span><span class="country-acc-group">Grupo G</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Max Crocombe-Payne</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Alex Paulsen</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Michael Boxall</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Liberato Cacace</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Tim Payne</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Tyler Bindon</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Francis de Vries</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Finn Surman</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Joe Bell</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Sarpreet Singh</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Ryan Thomas</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Matthew Garbett</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Marko Stamenić</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Ben Old</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Chris Wood</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Elijah Just</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Callum McCowatt</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Kosta Barbarouses</span></div>
+        </div></div>
+      </div>
+
+      <!-- ESPANHA -->
+      <div class="country-accordion" data-country="Espanha">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇪🇸</span><span class="country-acc-name">Espanha</span><span class="country-acc-group">Grupo H</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Unai Simón</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Robin Le Normand</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Aymeric Laporte</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Dean Huijsen</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Pedro Porro</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Dani Carvajal</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Marc Cucurella</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Martín Zubimendi</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Rodri</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Pedri</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Fabián Ruiz</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Mikel Merino</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Lamine Yamal</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Dani Olmo</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Nico Williams</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Ferran Torres</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Álvaro Morata</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Mikel Oyarzabal</span></div>
+        </div></div>
+      </div>
+      <!-- URUGUAI -->
+      <div class="country-accordion" data-country="Uruguai">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇺🇾</span><span class="country-acc-name">Uruguai</span><span class="country-acc-group">Grupo H</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Sergio Rochet</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Santiago Mele</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Ronald Araujo</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">José María Giménez</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Sebastian Caceres</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Mathias Olivera</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Guillermo Varela</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Nahitan Nandez</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Federico Valverde</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Giorgian De Arrascaeta</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Rodrigo Bentancur</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Manuel Ugarte</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Nicolás de la Cruz</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Maxi Araujo</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Darwin Núñez</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Federico Viñas</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Rodrigo Aguirre</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Facundo Pellistri</span></div>
+        </div></div>
+      </div>
+      <!-- ARÁBIA SAUDITA -->
+      <div class="country-accordion" data-country="Arábia Saudita">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇸🇦</span><span class="country-acc-name">Arábia Saudita</span><span class="country-acc-group">Grupo H</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Nawaf Alaqidi</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Abdulrahman Al-Sanbi</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Saud Abdulhamid</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Nawaf Boushal</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Jihad Thakri</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Moteb Al-Harbi</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Hassan Altambakti</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Musab Aljuwayr</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Ziyad Aljohani</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Abdullah Alkhaibari</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Nasser Aldawsari</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Saleh Abu Alshamat</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Marwan Alsahafi</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Salem Aldawsari</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Abdulrahman Al-Aboud</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Feras Albrikan</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Saleh Alshehri</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Abdullah Al-Hamdan</span></div>
+        </div></div>
+      </div>
+      <!-- CABO VERDE -->
+      <div class="country-accordion" data-country="Cabo Verde">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇨🇻</span><span class="country-acc-name">Cabo Verde</span><span class="country-acc-group">Grupo H</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Vozinha</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Logan Costa</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Pico</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Diney</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Steven Moreira</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Wagner Pina</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">João Paulo</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Yannick Semedo</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Kevin Pina</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Patrick Andrade</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Jamiro Monteiro</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Deroy Duarte</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Garry Rodrigues</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Jovane Cabral</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Ryan Mendes</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Dailon Livramento</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Willy Semedo</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Bebé</span></div>
+        </div></div>
+      </div>
+
+      <!-- FRANÇA -->
+      <div class="country-accordion" data-country="França">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇫🇷</span><span class="country-acc-name">França</span><span class="country-acc-group">Grupo I</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Mike Maignan</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Theo Hernández</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">William Saliba</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Jules Koundé</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Ibrahima Konaté</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Dayot Upamecano</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Lucas Digne</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Aurélien Tchouaméni</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Eduardo Camavinga</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Manu Koné</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Adrien Rabiot</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Michael Olise</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Ousmane Dembélé</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Bradley Barcola</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Désiré Doué</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Kingsley Coman</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Hugo Ekitike</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Kylian Mbappé</span></div>
+        </div></div>
+      </div>
+      <!-- SENEGAL -->
+      <div class="country-accordion" data-country="Senegal">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇸🇳</span><span class="country-acc-name">Senegal</span><span class="country-acc-group">Grupo I</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Eduardo Mendy</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Yehvann Diouf</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Moussa Niakhaté</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Abdoulaye Seck</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Ismail Jakobs</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">El Hadji Malick Diouf</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Kalidou Koulibaly</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Idrissa Gana Gueye</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Pape Matar Sarr</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Pape Gueye</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Habib Diarra</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Lamine Camara</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Sadio Mané</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Ismaïla Sarr</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Boulaye Dia</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Iliman Ndiaye</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Nicolas Jackson</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Krepin Diatta</span></div>
+        </div></div>
+      </div>
+      <!-- NORUEGA -->
+      <div class="country-accordion" data-country="Noruega">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇳🇴</span><span class="country-acc-name">Noruega</span><span class="country-acc-group">Grupo I</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Ørjan Nyland</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Julian Ryerson</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Leo Østigård</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Kristoffer Ajer</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Marcus Holmgren Pedersen</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">David Møller Wolfe</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Torbjørn Heggem</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Morten Thorsby</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Martin Ødegaard</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Sander Berge</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Andreas Schjelderup</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Patrick Berg</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Erling Haaland</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Alexander Sørloth</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Aron Dønnum</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Jørgen Strand Larsen</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Antonio Nusa</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Oscar Bobb</span></div>
+        </div></div>
+      </div>
+      <!-- IRAQUE -->
+      <div class="country-accordion" data-country="Iraque">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇮🇶</span><span class="country-acc-name">Iraque</span><span class="country-acc-group">Grupo I</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Jalal Hassan</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Rebin Sulaka</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Hussein Ali</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Akam Hashem</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Merchas Doski</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Zaid Tahseen</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Manaf Younis</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Zidane Iqbal</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Amir Al-Ammari</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Ibrahim Bayesh</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Ali Jasim</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Youssef Amyn</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Aimar Sher</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Marko Farji</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Osama Rashid</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Ali Al-Hamadi</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Aymen Hussein</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Mohanad Ali</span></div>
+        </div></div>
+      </div>
+
+      <!-- ARGENTINA -->
+      <div class="country-accordion" data-country="Argentina">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇦🇷</span><span class="country-acc-name">Argentina ⭐⭐⭐ (Campeã)</span><span class="country-acc-group">Grupo J</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Emiliano Martínez</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Nahuel Molina</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Cristian Romero</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Nicolás Otamendi</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Nicolás Tagliafico</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Leonardo Balerdi</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Enzo Fernández</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Alexis Mac Allister</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Rodrigo De Paul</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Exequiel Palacios</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Leandro Paredes</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Nico Paz</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Franco Mastantuono</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Nico González</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Lionel Messi</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Lautaro Martínez</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Julian Alvarez</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Giovani Lo Celso</span></div>
+        </div></div>
+      </div>
+      <!-- ARGÉLIA -->
+      <div class="country-accordion" data-country="Argélia">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇩🇿</span><span class="country-acc-name">Argélia</span><span class="country-acc-group">Grupo J</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Rais Mbolhi</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Aïssa Mandi</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Riyad Mahrez</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Said Benrahma</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Youcef Atal</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Ismael Bennacer</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Ramiz Zerrouki</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Haris Belkebla</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Islam Slimani</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Baghdad Bounedjah</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Amine Gouiri</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Andy Delort</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Youssouf Belaïli</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Mehdi Tahrat</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Mohamed Amine Amoura</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Abdelkader Bedrane</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Jugurtha Hamroun</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Zakaria Aboukhlal</span></div>
+        </div></div>
+      </div>
+      <!-- ÁUSTRIA -->
+      <div class="country-accordion" data-country="Áustria">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇦🇹</span><span class="country-acc-name">Áustria</span><span class="country-acc-group">Grupo J</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Patrick Pentz</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Philipp Lienhart</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Stefan Posch</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Maximilian Wöber</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Flavius Daniliuc</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Christoph Baumgartner</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Nicolas Seiwald</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Florian Grillitsch</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Marcel Sabitzer</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Konrad Laimer</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Patrick Wimmer</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Romano Schmid</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Florian Kainz</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Marko Arnautović</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Michael Gregoritsch</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Andreas Weimann</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Yusuf Demir</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Karim Onisiwo</span></div>
+        </div></div>
+      </div>
+      <!-- JORDÂNIA -->
+      <div class="country-accordion" data-country="Jordânia">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇯🇴</span><span class="country-acc-name">Jordânia</span><span class="country-acc-group">Grupo J</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Yazeed Abulaila</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Mohammad Abu Hashem</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Baha Faisal</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Ehsan Haddad</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Yazan Al-Naimat</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Osama Rashid</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Musa Al-Taamari</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Ahmad Nasir</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Mousa Suleiman</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Ahmad Qasim</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Mohammad Rashdan</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Hamza Al-Dardour</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Amer Shafi</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Nour Al-Rawabdeh</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Salem Al-Ajarmeh</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Ibrahim Saif</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Yazan Al-Arab</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Mohammad Al-Mawas</span></div>
+        </div></div>
+      </div>
+
+      <!-- PORTUGAL -->
+      <div class="country-accordion" data-country="Portugal">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇵🇹</span><span class="country-acc-name">Portugal</span><span class="country-acc-group">Grupo K</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Diogo Costa</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Rui Patrício</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Rúben Dias</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Pepe</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Nuno Mendes</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">João Cancelo</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Bernardo Silva</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Vitinha</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Bruno Fernandes</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">João Félix</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Rafael Leão</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Pedro Neto</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Otávio</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Francisco Conceição</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Gonçalo Ramos</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Cristiano Ronaldo</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Diogo Jota</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">André Silva</span></div>
+        </div></div>
+      </div>
+      <!-- COLÔMBIA -->
+      <div class="country-accordion" data-country="Colômbia">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇨🇴</span><span class="country-acc-name">Colômbia</span><span class="country-acc-group">Grupo K</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Camilo Vargas</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Stefan Medina</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Dávinson Sánchez</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Yerry Mina</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Johan Mojica</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Daniel Muñoz</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Wilmar Barrios</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Matheus Uribe</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Richard Ríos</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">James Rodríguez</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Juan Cuadrado</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Jhon Arias</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Cucho Hernández</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Luis Díaz</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Rafael Santos Borré</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Jhon Durán</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Falcao</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Lerma</span></div>
+        </div></div>
+      </div>
+      <!-- RD CONGO -->
+      <div class="country-accordion" data-country="RD Congo República Democrática Congo">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇨🇩</span><span class="country-acc-name">RD Congo</span><span class="country-acc-group">Grupo K</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Joël Kiassumbua</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Chancel Mbemba</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Arthur Masuaku</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Marcel Tisserand</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Ngonda Muzinga</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Silas Mvumpa</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Yannick Bolasie</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Isaac Mbenza</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Samuel Moutoussamy</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Cédric Bakambu</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Tumelo Khune</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Théo Bongonda</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Yoane Wissa</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Gael Kakuta</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Machlas Lufungula</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Jonathan Bolingi</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Chadrac Akolo</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Junior Kabananga</span></div>
+        </div></div>
+      </div>
+      <!-- UZBEQUISTÃO -->
+      <div class="country-accordion" data-country="Uzbequistão">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇺🇿</span><span class="country-acc-name">Uzbequistão</span><span class="country-acc-group">Grupo K</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Utkir Yusupov</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Jasur Jaloliddinov</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Sherzod Nishonov</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Odil Ahmedov</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Anzur Ismailov</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Khojimat Erkinov</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Abbosbek Fayzullaev</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Otabek Shukurov</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Jaloliddin Masharipov</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Eldor Shomurodov</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Shamsiddin Shomurodov</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Bobur Abdixoliqov</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Khurshid Aghayev</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Mukhammadali Omonov</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Dostonbek Khamdamov</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Ikrom Alibaev</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Temur Ashimov</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Jamshid Iskanderov</span></div>
+        </div></div>
+      </div>
+
+      <!-- INGLATERRA -->
+      <div class="country-accordion" data-country="Inglaterra">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span><span class="country-acc-name">Inglaterra</span><span class="country-acc-group">Grupo L</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Jordan Pickford</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Kyle Walker</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">John Stones</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Harry Maguire</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Luke Shaw</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Kieran Trippier</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Jude Bellingham</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Declan Rice</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Phil Foden</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Bukayo Saka</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Marcus Rashford</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Raheem Sterling</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Trent Alexander-Arnold</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Cole Palmer</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Harry Kane</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Ollie Watkins</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Anthony Gordon</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Ivan Toney</span></div>
+        </div></div>
+      </div>
+      <!-- CROÁCIA -->
+      <div class="country-accordion" data-country="Croácia">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇭🇷</span><span class="country-acc-name">Croácia</span><span class="country-acc-group">Grupo L</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Dominik Livaković</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Josip Stanišić</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Joško Gvardiol</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Duje Ćaleta-Car</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Borna Sosa</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Martin Erlić</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Mateo Kovačić</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Marcelo Brozović</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Lovro Majer</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Luka Modrić</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Nikola Vlašić</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Mario Pašalić</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Ivan Perišić</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Ante Budimir</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Ivan Rakitić</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Andrej Kramarić</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Bruno Petković</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Marko Livaja</span></div>
+        </div></div>
+      </div>
+      <!-- GANA -->
+      <div class="country-accordion" data-country="Gana">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇬🇭</span><span class="country-acc-name">Gana</span><span class="country-acc-group">Grupo L</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Lawrence Ati Zigi</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Alexander Djiku</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Daniel Amartey</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Abdul Rahman Baba</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Tariq Lamptey</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Dennis Odoi</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">Thomas Partey</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Elisha Owusu</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Iddrisu Baba</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Jordan Ayew</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">André Ayew</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Daniel Afriyie Barnieh</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Kamaldeen Sulemana</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Osman Bukari</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Richmond Boakye</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Antoine Semenyo</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Emmanuel Gyasi</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">Inaki Williams</span></div>
+        </div></div>
+      </div>
+      <!-- PANAMÁ -->
+      <div class="country-accordion" data-country="Panamá">
+        <div class="country-acc-header" onclick="toggleAcc(this)"><span class="country-acc-flag">🇵🇦</span><span class="country-acc-name">Panamá</span><span class="country-acc-group">Grupo L</span><span class="country-acc-arrow">▼</span></div>
+        <div class="country-acc-body"><div class="players-list">
+            <div class="player-item"><span class="player-num">1</span><span class="player-name">Luis Mejía</span></div>
+            <div class="player-item"><span class="player-num">2</span><span class="player-name">Andrés Andrade</span></div>
+            <div class="player-item"><span class="player-num">3</span><span class="player-name">Jesús Murillo</span></div>
+            <div class="player-item"><span class="player-num">4</span><span class="player-name">Édgar Yoel Bárcenas</span></div>
+            <div class="player-item"><span class="player-num">5</span><span class="player-name">Eric Davis</span></div>
+            <div class="player-item"><span class="player-num">6</span><span class="player-name">Harold Cummings</span></div>
+            <div class="player-item"><span class="player-num">7</span><span class="player-name">José Luis Rodríguez</span></div>
+            <div class="player-item"><span class="player-num">8</span><span class="player-name">Adalberto Carrasquilla</span></div>
+            <div class="player-item"><span class="player-num">9</span><span class="player-name">Aníbal Godoy</span></div>
+            <div class="player-item"><span class="player-num">10</span><span class="player-name">Rolando Blackburn</span></div>
+            <div class="player-item"><span class="player-num">11</span><span class="player-name">Cesar Yanis</span></div>
+            <div class="player-item"><span class="player-num">12</span><span class="player-name">Abdiel Arroyo</span></div>
+            <div class="player-item"><span class="player-num">13</span><span class="player-name">Ishaan Subero</span></div>
+            <div class="player-item"><span class="player-num">14</span><span class="player-name">Ricardo Ávila</span></div>
+            <div class="player-item"><span class="player-num">15</span><span class="player-name">Gabriel Torres</span></div>
+            <div class="player-item"><span class="player-num">16</span><span class="player-name">Freddy Góndola</span></div>
+            <div class="player-item"><span class="player-num">17</span><span class="player-name">Cecilio Waterman</span></div>
+            <div class="player-item"><span class="player-num">18</span><span class="player-name">José Fajardo</span></div>
+        </div></div>
+      </div>
+
+    </div><!-- end accordion -->
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Copa do Mundo 2026 🏆</div>
+  <p>
+    Site de informação e guia para fãs e colecionadores do álbum oficial Panini da FIFA World Cup 2026™.<br>
+    Dados baseados em fontes oficiais: CNN Brasil, Panini, FIFA e imprensa especializada.<br>
+    A lista de jogadores do álbum reflete a publicação oficial; alguns jogadores podem ter sido lesionados ou substituídos após o fechamento da edição.
+  </p>
+</footer>
+
+<script>
+function toggleAcc(header) {
+  const body = header.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  header.classList.toggle('active', !isOpen);
+}
+
+function filterPlayers() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const accordions = document.querySelectorAll('.country-accordion');
+  
+  accordions.forEach(acc => {
+    const countryName = acc.dataset.country.toLowerCase();
+    const playerNames = acc.querySelectorAll('.player-name');
+    let matchesPlayer = false;
+    
+    playerNames.forEach(p => {
+      if (p.textContent.toLowerCase().includes(q)) matchesPlayer = true;
+    });
+    
+    const matchesCountry = countryName.includes(q);
+    
+    if (q === '' || matchesCountry || matchesPlayer) {
+      acc.classList.remove('hidden');
+      if (q && matchesPlayer && !matchesCountry) {
+        const body = acc.querySelector('.country-acc-body');
+        const header = acc.querySelector('.country-acc-header');
+        body.classList.add('open');
+        header.classList.add('active');
+      }
+    } else {
+      acc.classList.add('hidden');
+    }
+  });
+
+  // Hide group labels if no teams visible
+  const groupLabels = document.querySelectorAll('[style*="Bebas Neue"][style*="1.5rem"]');
+}
+</script>
+</body>
+</html>
